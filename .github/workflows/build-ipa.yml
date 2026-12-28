@@ -1,4 +1,4 @@
-  - name: Build and Package IPA
+- name: Build and Package IPA
     run: |
       xcodebuild -project 3015.xcodeproj -scheme 3015 -configuration Release -sdk iphoneos -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
       mkdir Payload
