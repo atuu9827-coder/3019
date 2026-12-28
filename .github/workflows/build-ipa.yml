@@ -1,0 +1,11 @@
+  - name: Build and Package IPA
+    run: |
+      xcodebuild -project 3015.xcodeproj -scheme 3015 -configuration Release -sdk iphoneos -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+      mkdir Payload
+      cp -R build/Build/Products/Release-iphoneos/3015.app Payload/
+      zip -r 3015-unsigned.ipa Payload
+
+  - uses: actions/upload-artifact@v4
+    with:
+      name: 3015-IPA
+      path: 3015-unsigned.ipa
